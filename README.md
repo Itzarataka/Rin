@@ -1,139 +1,86 @@
-# ReDantotsu
-
-**[Discontinued]**
+# Rin
 
 <p align="center">
-  <a href="https://github.com/AsrOfficialDev/ReDantotsu/releases/latest">
-    <img src="https://img.shields.io/github/v/release/AsrOfficialDev/ReDantotsu?style=for-the-badge&logo=github&color=00bfff&label=Current%20Release" alt="Current Release">
-  </a>
-  <a href="https://github.com/AsrOfficialDev/ReDantotsu/releases">
-    <img src="https://img.shields.io/github/downloads/AsrOfficialDev/ReDantotsu/total?style=for-the-badge&logo=github&color=2ea44f&label=Total%20Downloads" alt="Total Downloads">
-  </a>
-  <a href="https://github.com/AsrOfficialDev/ReDantotsu/stargazers">
-    <img src="https://img.shields.io/github/stars/AsrOfficialDev/ReDantotsu?style=for-the-badge&logo=github&color=yellow&label=Stars" alt="Stars">
-  </a>
-  <a href="https://discord.gg/fYEJmDsDz9">
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-7289da?style=for-the-badge&logo=discord&logoColor=white" alt="Discord">
-  </a>
-  <a href="./LICENSE.md">
-    <img src="https://img.shields.io/badge/License-UPL-blue?style=for-the-badge&logo=open-source-initiative&logoColor=white" alt="License: UPL">
-  </a>
-  <img src="https://img.shields.io/badge/Android-14%2B-green?style=for-the-badge&logo=android" alt="Android 14+">
-  <img src="https://komarev.com/ghpvc/?username=AsrOfficialDev-ReDantotsu&style=for-the-badge&label=Visits" alt="Visits">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="Rin icon" />
 </p>
 
-> **✨ The Ultimate Anime & Manga Experience for Android**
+**Rin** is an Android anime & manga tracker, player and reader with a Liquid
+Glass inspired interface. It is a rebranded fork of
+[ReDantotsu](https://github.com/AsrOfficialDev/ReDantotsu), which itself is a
+remake of [Dantotsu](https://github.com/ReDantotsu/Dantotsu).
 
-ReDantotsu is a premium fan remake of the beloved Dantotsu application. I've taken the robust foundation of the original app and completely reimagined it, introducing a modern UI, expanding core functionality, and implementing crucial stability fixes to deliver the definitive anime and manga tracking experience.
+This repository is the full application source: the Compose/View UI, the
+AniList/MyAnimeList integration, the ExoPlayer-based video player, the manga and
+novel readers, downloads, tracking, widgets, and the Aniyomi/Dantotsu-compatible
+extension loader.
 
-## 📋 Table of Contents
-- [What's New in ReDantotsu](#-whats-new-in-redantotsu)
-- [Screenshots](#-screenshots)
-- [Installation](#-installation)
-- [Building from Source](#building-from-source)
-- [Features](#-features)
-- [Credits](#credits)
-- [License](#license)
-- [Disclaimer](#disclaimer)
-- [Contributing](#-contributing)
+## What changed from upstream
 
-## ✨ What's New in ReDantotsu
+Rin is a **rebrand**, not a rewritten app. Functional behaviour is retained so
+that the existing extension ecosystem keeps working:
 
-We've extensively upgraded the app far beyond a simple visual reskin. Here is what makes ReDantotsu the best version yet:
+- Application name changed to **Rin** and a new launcher icon was added.
+- `applicationId` changed to `app.rin` so it installs alongside the original.
+- Root project and APK output names changed to `Rin`.
+- README/NOTICE updated with upstream attribution.
 
-### 🌟 Brand New Features
-- **Expanded Home Experience** - A redesigned home screen featuring dedicated Anime and Manga sections for better content discovery.
-- **Source Deduplication** - Intelligent handling of extensions to eliminate duplicate entries and streamline your library.
-- **Enhanced Integration** - Upgraded and fully stable AniList login utilizing modern dashboard redirect URIs, alongside MyAnimeList rating support.
+The internal Kotlin namespace (`ani.dantotsu`), preference keys, OAuth scheme
+(`redantotsu://`) and extension package conventions are intentionally left
+unchanged for compatibility. See [NOTICE.md](NOTICE.md).
 
-### 🎨 Premium UI Overhaul (Liquid Glass)
-- **Real-time Backdrop Blur** - Beautiful glass surfaces that dynamically blur content behind them for an iOS-inspired aesthetic.
-- **Redesigned Navigation** - Modern pill-shaped bottom bars and a stunning sliding glass settings overlay.
-- **Fluid Animations** - Smooth 60fps spring animations with subtle lens distortion and optimized GPU load.
-- **Polished Visuals** - Consistent dark/light theming, flawless profile picture rendering, and improved layout consistency.
+## Features
 
-### 🔧 Core Fixes & Optimizations
-- **Stable Core Systems** - Fixed the in-app update checker and resolved complex fragment lifecycle glitches present in the original app.
-- **Optimized Performance** - Better memory management using derived state recomposition, allowing for a faster and smoother browsing experience.
+- Track anime and manga with AniList (and MyAnimeList ratings).
+- Stream anime with a Media3/ExoPlayer based player (HLS, DASH, casts,
+  subtitles, gestures, PiP).
+- Read manga, light novels and local EPUB/MOBI/CBZ/FB2 files.
+- Install third-party extensions to add sources.
+- Downloads, notifications, widgets, backups and statistics.
+- Liquid Glass UI with real-time blur, spring animations and dark/light themes.
 
-## 📸 Screenshots
+## Extensions
 
-| Home | Manga | Anime |
-|:---:|:---:|:---:|
-| <img src="https://i.postimg.cc/Hn4Lk7DY/Home_page.jpg" width="300" /> | <img src="https://i.postimg.cc/Wz641JLk/Manga_page.jpg" width="300" /> | <img src="https://i.postimg.cc/KjrY8gSg/Anime_page.jpg" width="300" /> |
+Rin does **not** bundle any content sources. Extensions are separate APKs
+published by third parties. Rin keeps the upstream extension loader so
+compatible Aniyomi/Dantotsu extensions can be installed and managed from inside
+the app. Rin hosts no anime or manga content.
 
-## 📥 Installation
+## Building
 
-1. Download the latest APK from the [Releases](https://github.com/AsrOfficialDev/ReDantotsu/releases) page.
-2. Enable "Install from unknown sources" if prompted by your device.
-3. Install and enjoy!
+Requirements:
 
-## 🛠️ Building from Source <a name="building-from-source"></a>
+- JDK 17+ (JDK 21 works)
+- Android SDK Platform 35 and Build-Tools 35
+- Gradle 8.11.1 (a wrapper is included)
 
 ```bash
-# Clone the repository
-git clone https://github.com/AsrOfficialDev/ReDantotsu.git
-cd ReDantotsu
+# point Gradle at your SDK
+echo "sdk.dir=/path/to/android-sdk" > local.properties
 
-# Build debug APK
-./gradlew assembleGoogleAlpha
-
-# Or build release APK (requires signing config)
-./gradlew assembleGoogleRelease
+# build the F-Droid flavour (no Google/Firebase services needed)
+./gradlew :app:assembleFdroidAlpha
 ```
 
-## 🎯 Features
+The APK is written to `app/build/outputs/apk/fdroid/alpha/`.
 
-- **AniList Sync** - Real-time synchronization with your AniList account.
-- **MAL Sync** - Optional MyAnimeList integration for ratings.
-- **Discord Rich Presence** - Show off what you're currently watching or reading to your friends.
-- **Extension System** - Modular source system for unlimited content discovery.
-- **Offline Mode** - Download content for offline viewing.
-- **Auto-Skip** - Automatically skip openings, endings, and recaps.
-- **Timestamp Support** - Community-powered timestamps.
+The `google` flavour additionally needs a `google-services.json` for Firebase
+Crashlytics/Analytics, so the `fdroid` flavour is recommended for local builds.
 
-## 🏛️ Credits <a name="credits"></a>
+## License
 
-### Original Project
-- **[Dantotsu](https://git.rebelonion.dev/rebelonion/Dantotsu)** by [rebelonion](https://github.com/rebelonion)
-- Built from the ashes of Saikou
+Rin is distributed under the same **Unabandon Public License (UPL)** as the
+upstream project. The UPL incorporates and extends the
+[GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html),
+and requires that the complete source code of distributed builds be publicly
+available. See [LICENSE.md](LICENSE.md).
 
-### ReDantotsu
-- **Fan Remake Developer:** Ashraful
-- **Liquid Glass Effect:** Based on iOS 26 design language
-- **Backdrop Library:** [backdrop](https://github.com/kyant0/backdrop) by kyant0
+Because Rin is a derivative work, the original copyright notices and license
+must be preserved. See [NOTICE.md](NOTICE.md) for full attribution.
 
-## 📜 License <a name="license"></a>
+## Disclaimer
 
-This project is licensed under the **Unabandon Public License (UPL)**, which extends GPLv3.
-
-### Key Terms:
-- ✅ **Free to use, modify, and distribute**
-- ✅ **Source code must remain public** (GitHub fulfills this)
-- ✅ **Same license for derivative works**
-- ⚠️ **Must preserve original copyright notices**
-
-> This is a derivative work of [Dantotsu](https://github.com/rebelonion/Dantotsu), licensed under GPLv3/UPL.
-
-## ⚠️ Disclaimer <a name="disclaimer"></a>
-
-- ReDantotsu does not host any content. All streaming sources come from 3rd party extensions.
-- ReDantotsu is not affiliated with AniList, MyAnimeList, or any content providers.
-- All anime/manga information is sourced from public APIs.
-- The developers are not responsible for any misuse of the app.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-<p align="center">
-  <b>ReDantotsu</b> • A Premium Anime & Manga Client ✨
-</p>
+Rin is a tracker/player front-end. It does not host, upload or distribute any
+anime, manga or other copyrighted media. All metadata comes from public APIs
+(AniList, MyAnimeList, Kitsu). Any media links are provided by third-party
+extensions that are not affiliated with Rin. You are responsible for complying
+with the laws of your country.

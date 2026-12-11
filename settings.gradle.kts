@@ -5,5 +5,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "Dantotsu"
+rootProject.name = "Rin"
 include(":app")
