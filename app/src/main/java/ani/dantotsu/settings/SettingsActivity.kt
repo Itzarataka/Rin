@@ -190,27 +190,6 @@ class SettingsActivity : AppCompatActivity() {
                 }
             }
 
-            settingPatreon.setOnClickListener {
-                lifecycleScope.launch {
-                    it.pop()
-                }
-                openLinkInBrowser(getString(R.string.coffee))
-            }
-            lifecycleScope.launch {
-                settingPatreon.pop()
-            }
-
-            loginDiscord.setOnClickListener {
-                openLinkInBrowser(getString(R.string.discord))
-            }
-            loginGithub.setOnClickListener {
-                openLinkInBrowser(getString(R.string.github))
-            }
-            loginTelegram.setOnClickListener {
-                openLinkInBrowser(getString(R.string.telegram))
-            }
-
-
             var splashJob: kotlinx.coroutines.Job? = null
             fun playSplashAnimation() {
                 splashJob?.cancel()
@@ -243,37 +222,13 @@ class SettingsActivity : AppCompatActivity() {
 
             }
 
-            lifecycleScope.launch(Dispatchers.IO) {
-                delay(2000)
-                runOnUiThread {
-                    if (Random.nextInt(0, 100) > 69) {
-                        CustomBottomDialog.newInstance().apply {
-                            title = this@SettingsActivity.getString(R.string.enjoying_app)
-                            addView(TextView(this@SettingsActivity).apply {
-                                text = context.getString(R.string.consider_donating)
-                            })
-
-                            setNegativeButton(this@SettingsActivity.getString(R.string.no_moners)) {
-                                snackString(R.string.you_be_rich)
-                                dismiss()
-                            }
-
-                            setPositiveButton(this@SettingsActivity.getString(R.string.donate)) {
-                                settingPatreon.performClick()
-                                dismiss()
-                            }
-                            show(supportFragmentManager, "dialog")
-                        }
-                    }
-                }
-            }
         }
     }
 
     companion object {
         fun getDeviceInfo(): String {
             return """
-                dantotsu Version: ${BuildConfig.VERSION_NAME}
+                Rin Version: ${BuildConfig.VERSION_NAME}
                 Device: $BRAND $DEVICE
                 Architecture: ${getArch()}
                 OS Version: $CODENAME $RELEASE ($SDK_INT)

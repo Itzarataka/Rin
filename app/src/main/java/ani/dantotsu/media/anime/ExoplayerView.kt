@@ -1437,7 +1437,7 @@ class ExoplayerView :
                         "dantotsu" ->
                             mutableListOf(
                                 RPC.Link(getString(R.string.view_anime), media.shareLink ?: ""),
-                                RPC.Link("Watch on Dantotsu", getString(R.string.dantotsu)),
+                                RPC.Link("Watch on Rin", getString(R.string.dantotsu)),
                             )
 
                         "anilist" -> {
@@ -1481,7 +1481,7 @@ class ExoplayerView :
                                         it,
                                     )
                                 },
-                            smallImage = RPC.Link("Dantotsu", Discord.small_Image),
+                            smallImage = RPC.Link("Rin", Discord.small_Image),
                             buttons = buttons,
                         ),
                     )

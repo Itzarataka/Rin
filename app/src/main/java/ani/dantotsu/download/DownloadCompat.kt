@@ -45,7 +45,7 @@ class DownloadCompat {
             }
             val directory = File(
                 currContext()?.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/$type/${downloadedType.titleName}"
+                "Rin/$type/${downloadedType.titleName}"
             )
             //load media.json and convert to media class with gson
             return try {
@@ -80,7 +80,7 @@ class DownloadCompat {
             }
             val directory = File(
                 currContext()?.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/$type/${downloadedType.titleName}"
+                "Rin/$type/${downloadedType.titleName}"
             )
             //load media.json and convert to media class with gson
             try {
@@ -149,7 +149,7 @@ class DownloadCompat {
             }
             val directory = File(
                 currContext()?.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/$type/${downloadedType.titleName}"
+                "Rin/$type/${downloadedType.titleName}"
             )
             //load media.json and convert to media class with gson
             try {
@@ -248,7 +248,7 @@ class DownloadCompat {
         ): List<MangaChapter> {
             val directory = File(
                 currContext()?.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/Manga/$mangaLink"
+                "Rin/Manga/$mangaLink"
             )
             //get all of the folder names and add them to the list
             val chapters = mutableListOf<MangaChapter>()
@@ -276,7 +276,7 @@ class DownloadCompat {
         suspend fun loadImagesCompat(chapterLink: String, sChapter: SChapter): List<MangaImage> {
             val directory = File(
                 currContext()?.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/Manga/$chapterLink"
+                "Rin/Manga/$chapterLink"
             )
             val images = mutableListOf<MangaImage>()
             val imageNumberRegex = Regex("""(\d+)\.jpg$""")
@@ -339,7 +339,7 @@ class DownloadCompat {
             }
             val directory = File(
                 context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                "ReDantotsu/$subDirectory/$title"
+                "Rin/$subDirectory/$title"
             )
             if (directory.exists()) {
                 directory.deleteRecursively()
@@ -351,17 +351,17 @@ class DownloadCompat {
             val directory = if (downloadedType.type == MediaType.MANGA) {
                 File(
                     context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                    "ReDantotsu/Manga/${downloadedType.titleName}/${downloadedType.chapterName}"
+                    "Rin/Manga/${downloadedType.titleName}/${downloadedType.chapterName}"
                 )
             } else if (downloadedType.type == MediaType.ANIME) {
                 File(
                     context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                    "ReDantotsu/Anime/${downloadedType.titleName}/${downloadedType.chapterName}"
+                    "Rin/Anime/${downloadedType.titleName}/${downloadedType.chapterName}"
                 )
             } else {
                 File(
                     context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                    "ReDantotsu/Novel/${downloadedType.titleName}/${downloadedType.chapterName}"
+                    "Rin/Novel/${downloadedType.titleName}/${downloadedType.chapterName}"
                 )
             }
 
@@ -379,6 +379,6 @@ class DownloadCompat {
             }
         }
 
-        private val animeLocation = "ReDantotsu/Anime"
+        private val animeLocation = "Rin/Anime"
     }
 }

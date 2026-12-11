@@ -5,13 +5,12 @@
 </p>
 
 **Rin** is an Android anime & manga tracker, player and reader with a Liquid
-Glass inspired interface. It is a rebranded fork of
-[ReDantotsu](https://github.com/AsrOfficialDev/ReDantotsu), which itself is a
-remake of [Dantotsu](https://github.com/ReDantotsu/Dantotsu).
+Glass inspired interface. It is an independent rebrand derived from an upstream
+open-source anime app; see [NOTICE.md](NOTICE.md) for attribution.
 
 This repository is the full application source: the Compose/View UI, the
 AniList/MyAnimeList integration, the ExoPlayer-based video player, the manga and
-novel readers, downloads, tracking, widgets, and the Aniyomi/Dantotsu-compatible
+novel readers, downloads, tracking, widgets, and the Aniyomi-compatible
 extension loader.
 
 ## What changed from upstream
@@ -24,9 +23,9 @@ that the existing extension ecosystem keeps working:
 - Root project and APK output names changed to `Rin`.
 - README/NOTICE updated with upstream attribution.
 
-The internal Kotlin namespace (`ani.dantotsu`), preference keys, OAuth scheme
-(`redantotsu://`) and extension package conventions are intentionally left
-unchanged for compatibility. See [NOTICE.md](NOTICE.md).
+The internal Kotlin namespace, preference keys, OAuth callback scheme and
+extension package conventions are intentionally left unchanged for compatibility.
+See [NOTICE.md](NOTICE.md).
 
 ## Features
 

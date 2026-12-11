@@ -76,8 +76,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
@@ -86,6 +89,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -343,6 +348,11 @@ class MainActivity : AppCompatActivity() {
                                 .align(Alignment.BottomCenter)
                                 .padding(bottom = 32.dp, start = 24.dp, end = 24.dp)
                                 .padding(12.dp) // Internal padding for animation clipping
+                                .clip(RoundedCornerShape(40.dp))
+                                .background(
+                                    if (isSystemInDarkTheme()) Color(0xE61C1C1E)
+                                    else Color(0xE6F5F5F7)
+                                )
                         ) {
                             LiquidBottomTab(onClick = {
                                 selectedIndex = 0
@@ -526,7 +536,7 @@ class MainActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     if (!(PrefManager.getVal(PrefName.AllowOpeningLinks) as Boolean)) {
                         CustomBottomDialog.newInstance().apply {
-                            title = "Allow ReDantotsu to automatically open Anilist & MAL Links?"
+                            title = "Allow Rin to automatically open Anilist & MAL Links?"
                             val md = "Open settings & click +Add Links & select Anilist & Mal urls"
                             addView(TextView(this@MainActivity).apply {
                                 val markWon =

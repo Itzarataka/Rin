@@ -13,18 +13,18 @@ import kotlinx.serialization.json.decodeFromJsonElement
 class Contributors {
 
     data class DeveloperSections(
-        val redantotsuDevs: Array<Developer>,
+        val rinDevs: Array<Developer>,
         val dantotsuDevs: Array<Developer>
     )
 
     suspend fun getContributorSections(): DeveloperSections {
-        // ReDantotsu developers (only AsrOfficialDev)
-        val redantotsuDevs = arrayOf(
+        // Rin developers
+        val rinDevs = arrayOf(
             Developer(
-                "AsrOfficialDev",
-                "https://github.com/AsrOfficialDev.png", 
-                "ReDantotsu Developer",
-                "https://github.com/AsrOfficialDev"
+                "Itzarataka",
+                "https://github.com/Itzarataka.png",
+                "Rin Developer",
+                "https://github.com/Itzarataka"
             )
         )
         
@@ -101,7 +101,7 @@ class Contributors {
                 }
             
             // Add GitHub contributors that aren't already in the list
-            val existingNames = dantotsuDevs.map { it.name.lowercase() }.toSet() + setOf("asrofficialdev")
+            val existingNames = dantotsuDevs.map { it.name.lowercase() }.toSet() + setOf("itzarataka")
             
             res.forEach {
                 if (it.login.lowercase() in existingNames || it.login == "SunglassJerry") return@forEach
@@ -125,13 +125,13 @@ class Contributors {
             e.printStackTrace()
         }
         
-        return DeveloperSections(redantotsuDevs, dantotsuDevs)
+        return DeveloperSections(rinDevs, dantotsuDevs)
     }
 
     // Keep old method for backward compatibility
     suspend fun getContributors(): Array<Developer> {
         val sections = getContributorSections()
-        return sections.redantotsuDevs + sections.dantotsuDevs
+        return sections.rinDevs + sections.dantotsuDevs
     }
 
 

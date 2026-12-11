@@ -40,9 +40,9 @@ class DevelopersDialogFragment : BottomSheetDialogFragment() {
             // Build the items list with sections
             val items = mutableListOf<DeveloperItem>()
             
-            // Add ReDantotsu section
-            items.add(DeveloperItem.Section(getString(R.string.redantotsu_section)))
-            sections.redantotsuDevs.forEach {
+            // Add Rin section
+            items.add(DeveloperItem.Section(getString(R.string.rin_section)))
+            sections.rinDevs.forEach {
                 items.add(DeveloperItem.Dev(it))
             }
             

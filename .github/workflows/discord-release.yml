@@ -13,6 +13,6 @@ jobs:
         with:
           webhook_url: ${{ secrets.DISCORD_WEBHOOK }}
           color: "2105893"
-          username: "ReDantotsu Patch Notes"
+          username: "Rin Patch Notes"
           footer_title: "Changelog"
           reduce_headings: true
