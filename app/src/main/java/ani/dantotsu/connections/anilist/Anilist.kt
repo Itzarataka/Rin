@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
+import ani.dantotsu.BuildConfig
 import ani.dantotsu.R
 import ani.dantotsu.client
 import ani.dantotsu.connections.comments.CommentsAPI
@@ -246,7 +247,7 @@ object Anilist {
     )
 
     fun loginIntent(context: Context) {
-        val clientID = 35169
+        val clientID = BuildConfig.ANILIST_CLIENT_ID
         try {
             CustomTabsIntent.Builder().build().launchUrl(
                 context,

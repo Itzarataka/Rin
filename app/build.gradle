@@ -26,8 +26,9 @@ android {
         applicationId "app.rin"
         minSdk 23
         targetSdk 35
-        versionName "1.0.1"
-        versionCode 2
+        versionName "1.0.2"
+        versionCode 3
+        buildConfigField "int", "ANILIST_CLIENT_ID", (project.findProperty("anilistClientId") ?: "35169").toString()
         signingConfig signingConfigs.debug
 
     }
